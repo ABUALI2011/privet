@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stayl.css">
+    <title>Document</title>
+</head>
+<body>
+    
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PUBG Style Login + Money System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg" style="--background-image: url('https://wallpaperaccess.com/full/3346915.jpg');">
+    <div class="overlay"></div>
+
+    <!-- Background control panel -->
+    <div class="bg-panel">
+      <label>🖼️ Background:
+        <input type="file" id="bgFile" accept="image/*" />
+      </label>
+      <input type="text" id="bgUrl" placeholder="Paste image URL and press Enter" />
+    </div>
+
+    <!-- Balance panel -->
+    <div class="money-panel">
+      <span class="money-label">💰 Your Balance:</span>
+      <span id="balance">0</span> UC
+      <button id="addMoney" class="btn small">Get Money</button>
+    </div>
+
+    <main class="login-wrapper">
+      <section class="brand">
+        <h1>PUBG<span>•</span>Login</h1>
+        <p class="sub">A stylish login page mockup — no real authentication</p>
+      </section>
+
+      <form class="login-card" onsubmit="return false;">
+        <div class="input-row">
+          <label class="field">
+            <span class="label-text">Email</span>
+            <input type="email" placeholder="you@example.com" required />
+          </label>
+        </div>
+
+        <div class="input-row">
+          <label class="field">
+            <span class="label-text">Password</span>
+            <input type="password" placeholder="••••••••" required />
+          </label>
+        </div>
+
+        <div class="actions">
+          <label class="checkbox">
+            <input type="checkbox" />
+            <span>Remember me</span>
+          </label>
+
+          <a class="text-link" href="#">Forgot password?</a>
+        </div>
+
+        <button class="btn primary" type="submit">Sign In</button>
+
+        <div class="divider">or</div>
+
+        <div class="socials">
+          <button class="btn ghost">Sign in with Google</button>
+          <button class="btn ghost">Sign in with Facebook</button>
+        </div>
+
+        <p class="note">Don't have an account? <a href="#">Register</a></p>
+      </form>
+
+      <footer class="footer">© 2025 — Demo only, no real login.</footer>
+    </main>
+
+    <!-- falling coins container -->
+    <div class="coins"></div>
+  </div>
+
+  <script>
+    // === Login demo ===
+    document.querySelector('.login-card').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = document.querySelector('.btn.primary');
+      btn.textContent = 'Done!';
+      btn.classList.add('success');
+      setTimeout(() => { 
+        btn.textContent = 'Sign In'; 
+        btn.classList.remove('success'); 
+      }, 1800);
+    });
+
+    // === Background control ===
+    const bg = document.querySelector('.page-bg');
+    const bgUrlInput = document.getElementById('bgUrl');
+    const bgFileInput = document.getElementById('bgFile');
+    bgUrlInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.value.trim() !== '') {
+        bg.style.setProperty('--background-image', `url('${e.target.value}')`);
+        bgUrlInput.value = '';
+      }
+    });
+    bgFileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = event => {
+          bg.style.setProperty('--background-image', `url('${event.target.result}')`);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // === Money system ===
+    let balance = 0;
+    const balanceEl = document.getElementById('balance');
+    const addBtn = document.getElementById('addMoney');
+
+    addBtn.addEventListener('click', () => {
+      const amount = Math.floor(Math.random() * 500) + 100;
+      balance += amount;
+      balanceEl.textContent = balance;
+      spawnCoins(8);
+    });
+
+    // === Coin animation ===
+    function spawnCoins(count) {
+      const container = document.querySelector('.coins');
+      for (let i = 0; i < count; i++) {
+        const coin = document.createElement('div');
+        coin.classList.add('coin');
+        coin.style.left = Math.random() * 100 + 'vw';
+        coin.style.animationDuration = (2 + Math.random() * 2) + 's';
+        container.appendChild(coin);
+        setTimeout(() => coin.remove(), 4000);
+      }
+    }
+  </script>
+
+
+</body>
+</html>
